@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pohon Keluarga Abah Encung</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f3ea;--kartu:#fffdf8;--teks:#1f2d26;--redup:#6d7268;--garis:#d5c49c;--emas:#a8813a;--daun:#1d4a39;--atas:#f8eed6;--cari:#ffe9a3;--bayang:0 3px 14px rgba(70,52,18,.08)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1713;--kartu:#18241e;--teks:#ece6d6;--redup:#a6aa9c;--garis:#5c5236;--emas:#d4b06a;--daun:#23503e;--atas:#f8eed6;--cari:#655010;--bayang:0 3px 14px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,rgba(168,129,58,.16),transparent 420px) var(--bg);color:var(--teks);font:16px/1.45 "Jost",system-ui,sans-serif;padding:36px 14px 48px}
+main{max-width:660px;margin:auto}
+h1{font:700 clamp(2rem,8vw,2.8rem)/1.1 "Cormorant Garamond",Georgia,serif;text-align:center;margin:0 0 6px}
+h1::after{content:"◆";display:block;font-size:.7rem;color:var(--emas);margin:12px auto 8px;width:180px;background:linear-gradient(var(--garis),var(--garis)) left/70px 1px no-repeat,linear-gradient(var(--garis),var(--garis)) right/70px 1px no-repeat}
+p{margin:4px 0;color:var(--redup);text-align:center}
+#jumlah{color:var(--emas);font-weight:500;letter-spacing:.02em}
+.alat{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 14px}
+input,button{font:inherit;padding:10px 16px;border:1px solid var(--garis);border-radius:99px;background:var(--kartu);color:var(--teks)}
+input{flex:1 1 100%;box-shadow:var(--bayang)}
+button{cursor:pointer;font-size:.92rem;transition:border-color .2s,background .2s}
+button:hover:enabled{border-color:var(--emas)}
+button:disabled{opacity:.4;cursor:default}
+#simpan,#ok{background:var(--daun);border-color:var(--daun);color:var(--atas)}
+#hapus{color:#c0503f}
+:focus-visible{outline:2px solid var(--emas);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0 0 0 12px}
+#pohon{padding:4px 2px 8px;overflow-x:auto}
+li{position:relative;padding:8px 0 0 18px}
+li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid var(--emas);opacity:.55}
+li:last-child::before{bottom:auto;height:32px}
+li::after{content:"";position:absolute;left:0;top:32px;width:18px;border-top:1px solid var(--emas);opacity:.55}
+#pohon>li{padding-left:0}
+#pohon>li::before,#pohon>li::after{display:none}
+summary,.daun{display:block;position:relative;padding:10px 40px 10px 16px;background:var(--kartu);border:1px solid var(--garis);border-radius:14px;min-height:48px;box-shadow:var(--bayang);font:700 1.15rem/1.3 "Cormorant Garamond",Georgia,serif}
+summary{cursor:pointer;list-style:none;border-left:4px solid var(--emas)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:12px;top:12px;width:22px;height:22px;border:1px solid var(--garis);border-radius:50%;color:var(--emas);font:400 1rem/20px system-ui;text-align:center}
+details[open]>summary::after{content:"−"}
+summary small,.daun small{display:block;font:400 .82rem "Jost",system-ui,sans-serif;color:var(--redup);margin-top:2px}
+.gen{display:inline-block;vertical-align:2px;margin-left:4px;font:500 .68rem "Jost",system-ui,sans-serif;font-style:normal;letter-spacing:.03em;color:var(--emas);border:1px solid var(--garis);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.akar>summary{background:linear-gradient(135deg,var(--daun),#12301f);border:1px solid var(--emas);color:var(--atas);text-align:center;font-size:1.6rem;padding:18px 40px;box-shadow:inset 0 0 0 4px rgba(212,176,106,.22),var(--bayang)}
+.akar>summary small,.akar>summary::after,.akar>summary .gen{color:var(--atas)}
+.ketemu{background:var(--cari)!important;color:var(--teks)!important}
+.ketemu small,.ketemu .gen{color:var(--teks)!important}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--garis);text-align:center;font:italic 1rem "Cormorant Garamond",Georgia,serif;color:var(--redup)}
+.edit summary,.edit .daun{padding-right:78px}
+.edit summary::after{display:none}
+.ubah{position:absolute;right:8px;top:17px;padding:4px 12px;font-size:.8rem}
+.edit .akar>summary{padding:18px 78px}
+dialog{width:min(92vw,420px);background:var(--kartu);color:var(--teks);border:1px solid var(--garis);border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,14,.55)}
+dialog label{display:block;margin-bottom:12px;font-size:.9rem;color:var(--redup)}
+dialog input{display:block;width:100%;margin-top:4px;border-radius:10px}
+#sandi{display:none}
+.edit #sandi{display:block}
+@media print{.alat{display:none}}
+main{position:relative;z-index:1}
+#langit{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#langit i{position:absolute;background:var(--emas);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:kerlip var(--d) ease-in-out var(--t) infinite;opacity:.15}
+#langit b{position:absolute;top:8%;left:100%;width:110px;height:1px;background:linear-gradient(90deg,var(--emas),transparent);animation:jatuh 9s ease-in 3s infinite;opacity:0}
+@keyframes kerlip{0%,100%{opacity:.12;transform:scale(.5)}50%{opacity:.95;transform:scale(1.2) rotate(20deg)}}
+@keyframes jatuh{0%{opacity:0;transform:translate(0,0) rotate(-25deg)}3%{opacity:.9}16%,100%{opacity:0;transform:translate(-110vw,51vw) rotate(-25deg)}}
+@keyframes muncul{from{opacity:0;transform:translateY(12px)}}
+@keyframes pijar{50%{box-shadow:inset 0 0 0 4px rgba(212,176,106,.45),0 0 26px rgba(212,176,106,.55)}}
+@keyframes denyut{50%{transform:scale(1.025)}}
+h1,#jumlah,.alat,footer,.awal #pohon>li{animation:muncul .8s ease-out both}
+.alat{animation-delay:.15s}
+.awal #pohon>li{animation-delay:.3s}
+details.baru>ul>li{animation:muncul .45s ease-out both}
+details.baru>ul>li:nth-child(2){animation-delay:.05s}
+details.baru>ul>li:nth-child(3){animation-delay:.1s}
+details.baru>ul>li:nth-child(n+4){animation-delay:.15s}
+.akar>summary{animation:pijar 3.5s ease-in-out infinite}
+.ketemu{animation:denyut 1s ease-in-out 3}
+summary,.daun,button{transition:transform .2s,border-color .2s}
+summary:hover,.daun:hover,button:hover:enabled{transform:translateY(-2px);border-color:var(--emas)}
+dialog[open]{animation:muncul .3s ease-out}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#langit i{opacity:.5}}
+@media print{#langit{display:none}}
+h1{background:linear-gradient(110deg,var(--teks) 40%,var(--emas) 46%,#ffe9a8 50%,var(--emas) 54%,var(--teks) 60%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:muncul .8s ease-out both,kilap 4.5s ease-in-out 1s infinite}
+h1::after{color:var(--emas)}
+@keyframes kilap{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){h1{animation:none}}
+@media print{h1{background:none;color:var(--teks)}}
+:root,:root:root{color-scheme:light;--bg:#cdeafd;--kartu:#f4f8fb;--teks:#14324d;--redup:#3b5870;--garis:#8d9dab;--emas:#8a6410;--daun:#8a6410;--atas:#3a2800;--cari:#fff07a;--bayang:0 4px 12px rgba(30,70,110,.22);
+--plat-emas:linear-gradient(135deg,#a87c22 0%,#f3d77a 22%,#fff6c9 38%,#d9ae45 58%,#f8e08e 78%,#b4872a 100%);
+--plat-perak:linear-gradient(135deg,#aab4be 0%,#eef2f5 22%,#fff 38%,#c3ccd5 58%,#f1f4f7 78%,#b2bcc6 100%)}
+body{background:linear-gradient(#a9dbfb,#d8f0ff 45%,#eef9ff) fixed}
+summary,.daun{background:var(--plat-perak);border:1px solid #8d9dab;box-shadow:inset 0 1px 0 #fff,var(--bayang)}
+summary{background:var(--plat-emas);border:1px solid #9c7420;border-left:4px solid #9c7420}
+summary small,.daun small,summary .gen,.daun .gen,summary::after{color:#3a3020;border-color:rgba(58,48,32,.45)}
+.akar>summary{background:var(--plat-emas);border:2px solid #9c7420;color:#3a2800;box-shadow:inset 0 0 0 4px rgba(255,255,255,.5),var(--bayang)}
+.akar>summary small,.akar>summary::after,.akar>summary .gen{color:#3a2800}
+button,dialog{background:var(--plat-perak)}
+#simpan,#ok{background:var(--plat-emas);border-color:#9c7420;color:#3a2800}
+li::before,li::after{opacity:.85}
+#langit i{background:#fff}
+#langit i:nth-of-type(3n){background:#e0ac27}
+h1{background-image:linear-gradient(110deg,#14324d 40%,#9c7420 46%,#f7d560 50%,#9c7420 54%,#14324d 60%)}
+@keyframes pijar{50%{box-shadow:inset 0 0 0 4px rgba(255,255,255,.8),0 0 26px rgba(232,180,40,.8)}}
+@media print{body{background:#fff}h1{background-image:none}}
+:root,:root:root{--teks:#2b3f52;--plat-emas:linear-gradient(135deg,#f1e2b8,#fbf4de 50%,#eedcaa);--plat-perak:linear-gradient(135deg,#e6ebf0,#fafbfc 50%,#dfe5eb);--bayang:0 3px 10px rgba(50,90,125,.14)}
+summary,.daun{border-color:#c3ced8}
+summary{border-color:#d3bd7e;border-left-color:#c2a154}
+.akar>summary{border-color:#c2a154}
+#simpan,#ok{border-color:#c2a154}
+body{padding:44px 26px 52px}
+#bingkai{position:fixed;inset:6px;z-index:5;pointer-events:none;border:2px solid;border-image:linear-gradient(135deg,#a87c22,#fbeaa6,#b98d2e,#fff3bd,#a87c22) 1}
+#bingkai::before{content:"";position:absolute;inset:4px;border:1px solid #b4913f}
+#bingkai i{position:absolute;width:12px;height:12px;background:linear-gradient(135deg,#fff3bd,#b4872a);transform:rotate(45deg);border:2px solid #fff8dc}
+#bingkai i:nth-child(1){left:-7px;top:-7px}
+#bingkai i:nth-child(2){right:-7px;top:-7px}
+#bingkai i:nth-child(3){left:-7px;bottom:-7px}
+#bingkai i:nth-child(4){right:-7px;bottom:-7px}
+@media print{body{padding:28px}}
+</style>
+</head>
+<body class="awal">
+<div id="bingkai" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="langit" aria-hidden="true"><b></b></div>
+<main>
+<h1>Pohon Keluarga Abah Encung</h1>
+<p>Keturunan H. Encung dan Ma Ursi. Ketuk nama untuk membuka atau menutup cabangnya.</p>
+<p id="jumlah"></p>
+<div class="alat">
+<input id="cari" type="search" placeholder="Cari nama, misalnya Miftah" aria-label="Cari nama">
+<button id="buka">Buka semua</button>
+<button id="tutup">Tutup semua</button>
+<button id="edit">Edit</button>
+<button id="urung">Urungkan</button>
+<button id="simpan" disabled>Simpan</button>
+<input id="sandi" type="password" placeholder="Sandi untuk menyimpan" aria-label="Sandi">
+</div>
+<p id="hasil" aria-live="polite"></p>
+<ul id="pohon"></ul>
+<dialog id="dlg" aria-label="Edit anggota keluarga">
+<label>Nama<input id="fn"></label>
+<label>Pasangan<input id="fp"></label>
+<label>Tambah anak (pisahkan dengan koma)<input id="fa"></label>
+<div class="alat"><button id="ok">Terapkan</button><button id="batal">Batal</button><button id="hapus">Hapus</button></div>
+</dialog>
+<footer>Penyusun bagan asli: H E. Miftah bin H. Mamun Marty, Sindanglaka, Karang Tengah, Cianjur.</footer>
+</main>
+<script type="application/json" id="data">{"n":"Abah H. Encung","p":"Ma Ursi","a":[{"n":"H. Syafei’","p":"","a":[{"n":"Ma Enun","p":"","a":[{"n":"M. Lemi","p":"","a":[]},{"n":"M. Idin","p":"","a":[]},{"n":"Ma Cucu","p":"","a":[]},{"n":"M. Aceng","p":"","a":[]}]},{"n":"H. Hozanah","p":"","a":[{"n":"Ma Iis","p":"","a":[]},{"n":"H. Enjang","p":"","a":[]},{"n":"Ma Jajam","p":"","a":[]},{"n":"Ma Uwe","p":"","a":[]},{"n":"Ma Ubed","p":"","a":[]},{"n":"Ma Ai Lina","p":"","a":[]},{"n":"Iyas","p":"","a":[]}]},{"n":"M. Acep","p":"","a":[{"n":"Ma Deuis","p":"","a":[]},{"n":"M. Dasep","p":"","a":[]}]},{"n":"M. Agus","p":"","a":[{"n":"Ma Oneh","p":"","a":[]},{"n":"Ma Ajah","p":"","a":[]},{"n":"M. Unang","p":"","a":[]},{"n":"Ma Iroh","p":"","a":[]},{"n":"Ma Erat","p":"","a":[]},{"n":"M. Entang","p":"","a":[]},{"n":"M. Endang","p":"","a":[]},{"n":"M. Burhan","p":"","a":[]},{"n":"Ma Eli","p":"","a":[]},{"n":"M. Ipin","p":"","a":[]},{"n":"M. Atep","p":"","a":[]}]},{"n":"Ma Ocoh","p":"","a":[{"n":"Ma Yayah","p":"","a":[]},{"n":"M. Amad","p":"","a":[]},{"n":"Ma Mimin","p":"","a":[]},{"n":"M. Idung","p":"","a":[]},{"n":"M. Ideng","p":"","a":[]},{"n":"M. Ayat","p":"","a":[]},{"n":"M. Omat","p":"","a":[]},{"n":"M. Umuh","p":"","a":[]}]},{"n":"Ma Kulsum","p":"","a":[{"n":"Ma Ai","p":"","a":[]},{"n":"Ma Entin","p":"","a":[]},{"n":"Ma Ninin","p":"","a":[]},{"n":"M. Ikin","p":"","a":[]}]}]},{"n":"H. Hodijah","p":"","a":[{"n":"Ma Rubai’ah","p":"","a":[]},{"n":"Ma Rofi’ah","p":"","a":[{"n":"Ma Yaya","p":"","a":[]},{"n":"Ma Ubed","p":"","a":[]},{"n":"Ma Totoh","p":"","a":[]},{"n":"Ma Isoh","p":"","a":[]}]},{"n":"M. Damiri","p":"","a":[]},{"n":"Ma Roqoyah","p":"","a":[{"n":"Ma Iboh","p":"","a":[]},{"n":"Ma Iyoh","p":"","a":[]},{"n":"Am Muhammad","p":"","a":[]},{"n":"Ma Olih","p":"","a":[]}]}]},{"n":"Ma Ara","p":"M. Abdullah","a":[{"n":"H. Nahrowi","p":"","a":[{"n":"M. Cece","p":"","a":[]},{"n":"M. Mumus","p":"","a":[]},{"n":"M. Uduy","p":"","a":[]},{"n":"Ma Euis","p":"","a":[]},{"n":"M. Kudus","p":"","a":[]},{"n":"Ma Atis","p":"","a":[]},{"n":"M. Anang","p":"","a":[]},{"n":"M. Adi","p":"","a":[]},{"n":"M. Ujang","p":"","a":[]},{"n":"Ma Nyai","p":"","a":[]}]},{"n":"M. Daman","p":"","a":[{"n":"Ma Nenden","p":"","a":[]}]},{"n":"Ma Sofiyah","p":"","a":[{"n":"Ma Entim","p":"","a":[]},{"n":"M. Embak","p":"","a":[]},{"n":"M. Itang","p":"","a":[]}]},{"n":"H. Ma’mun","p":"","a":[{"n":"Ma Iah","p":"","a":[]},{"n":"Ma Lelah","p":"","a":[]},{"n":"H. Miftah","p":"","a":[]},{"n":"Ma Euis","p":"","a":[]},{"n":"M. Aang","p":"","a":[]},{"n":"Ma Eneng","p":"","a":[]},{"n":"M. Ujang","p":"","a":[]},{"n":"M. Iyep","p":"","a":[]},{"n":"M. Enden","p":"","a":[]}]},{"n":"Ma Maemunah","p":"","a":[{"n":"M. Awang","p":"","a":[]},{"n":"M. Awis","p":"","a":[]}]},{"n":"M. Bisri","p":"","a":[{"n":"M. Aep","p":"","a":[]},{"n":"Ma Kokom","p":"","a":[]}]},{"n":"M. Masduki","p":"","a":[{"n":"Ma Lilis","p":"","a":[]},{"n":"Ma Cucu","p":"","a":[]},{"n":"M. Cecem","p":"","a":[]},{"n":"M. Ade","p":"","a":[]},{"n":"Ma Aas","p":"","a":[]},{"n":"H. Enan","p":"","a":[]},{"n":"Ma Deuis","p":"","a":[]}]}]},{"n":"Ma Iyok","p":"","a":[{"n":"M. Rois","p":"","a":[{"n":"M. Among","p":"","a":[]},{"n":"Ma Oyo","p":"","a":[]}]},{"n":"M. Elit / Samsuri","p":"","a":[{"n":"Ma Idoh","p":"","a":[]},{"n":"M. Entah","p":"","a":[]},{"n":"Ma Cucu","p":"","a":[]}]}]}]}</script>
+<script>
+const $=id=>document.getElementById(id);
+// Tempel URL web app (berakhiran /exec) di sini
+const EXEC_URL="https://script.google.com/macros/s/AKfycbxEPmSTrUVncwrGaeOdP08Vcz_wSlSKTu2Z7w_U0MWa6UQyu_OvwkGShcmi-jTxcqYd/exec";
+let versi=null;
+let data=JSON.parse($("data").textContent),mode=false,riwayat=[],kotor=false,pilih,induk;
+data.o=true;
+const pohon=$("pohon"),dlg=$("dlg");
+const el=(t,teks)=>{const e=document.createElement(t);if(teks)e.textContent=teks;return e};
+const bersih=s=>s.toLowerCase().replace(/[^a-z]/g,"");
+function buat(x,ortu,tingkat,hitung){
+  if(tingkat)hitung[tingkat-1]=(hitung[tingkat-1]||0)+1;
+  const li=el("li"),q=bersih($("cari").value);
+  const ket=[x.p&&"Pasangan: "+x.p,x.a.length&&x.a.length+" anak"].filter(Boolean).join(", ");
+  const s=el(x.a.length?"summary":"span",x.n);
+  s.className=x.a.length?"nama":"daun nama";
+  const g=el("em","Generasi "+(tingkat+1));g.className="gen";s.append(" ",g);
+  if(ket)s.append(el("small",ket));
+  if(q&&bersih(x.n+x.p).includes(q))s.classList.add("ketemu");
+  if(x.a.length){
+    const det=el("details"),ul=el("ul");
+    if(!tingkat)det.className="akar";
+    det.open=!!x.o;
+    s.onclick=()=>{x.o=!det.open;det.classList.toggle("baru",x.o)};
+    x.a.forEach(a=>ul.append(buat(a,x,tingkat+1,hitung)));
+    det.append(s,ul);li.append(det);
+  }else li.append(s);
+  if(mode){
+    const b=el("button","Edit");b.className="ubah";b.setAttribute("aria-label","Edit "+x.n);
+    b.onclick=()=>bukaDialog(x,ortu);li.append(b);
+  }
+  return li;
+}
+function gambar(){
+  const hitung=[];
+  pohon.replaceChildren(buat(data,null,0,hitung));
+  const sebut=["anak","cucu","cicit","canggah"];
+  $("jumlah").textContent=hitung.map((n,i)=>n+" "+(sebut[i]||"keturunan ke-"+(i+1))).join(", ");
+  $("urung").disabled=!riwayat.length;
+}
+function ubahData(aksi){riwayat.push(JSON.stringify(data));aksi();kotor=true;gambar()}
+function bukaDialog(x,ortu){
+  pilih=x;induk=ortu;
+  $("fn").value=x.n;$("fp").value=x.p;$("fa").value="";
+  $("hapus").hidden=!ortu;$("hapus").textContent="Hapus";
+  dlg.showModal();
+}
+$("ok").onclick=()=>{
+  const n=$("fn").value.trim(),p=$("fp").value.trim(),a=$("fa").value.split(",").map(s=>s.trim()).filter(Boolean);
+  if(!n){$("fn").focus();return}
+  if(n!==pilih.n||p!==pilih.p||a.length)ubahData(()=>{
+    pilih.n=n;pilih.p=p;
+    a.forEach(m=>pilih.a.push({n:m,p:"",a:[]}));
+    if(a.length)pilih.o=true;
+  });
+  dlg.close();
+};
+$("batal").onclick=()=>dlg.close();
+$("hapus").onclick=()=>{
+  const b=$("hapus");
+  if(b.textContent==="Hapus"){b.textContent=pilih.a.length?"Ketuk lagi: hapus beserta keturunannya":"Ketuk lagi untuk hapus";return}
+  ubahData(()=>induk.a.splice(induk.a.indexOf(pilih),1));dlg.close();
+};
+$("edit").onclick=()=>{mode=!mode;$("edit").textContent=mode?"Selesai edit":"Edit";document.body.classList.toggle("edit",mode);gambar()};
+$("urung").onclick=()=>{data=JSON.parse(riwayat.pop());kotor=true;gambar()};
+const pesan=t=>$("hasil").textContent=t;
+async function muat(){
+  if(!EXEC_URL.startsWith("https://")){pesan("URL exec belum diisi. Data belum tersambung ke Spreadsheet.");return}
+  $("edit").disabled=true;pesan("Memuat data dari Spreadsheet…");
+  try{
+    const r=await(await fetch(EXEC_URL,{cache:"no-store"})).json();
+    if(!r.ok)throw new Error(r.pesan);
+    if(r.data){data=r.data;data.o=true}
+    versi=r.versi;$("simpan").disabled=false;gambar();
+    pesan(r.data?"Data terbaru sudah dimuat.":"Spreadsheet masih kosong. Ketuk Edit, isi sandi, lalu Simpan untuk mengirim data awal.");
+  }catch(e){pesan("Gagal memuat, yang tampil data lama: "+e.message)}
+  $("edit").disabled=false;
+}
+$("simpan").onclick=async()=>{
+  const sandi=$("sandi").value;
+  if(!sandi){pesan("Isi sandi dulu (muncul setelah ketuk Edit).");return}
+  $("simpan").disabled=true;pesan("Menyimpan…");
+  const kirim=JSON.stringify(data,(k,v)=>k==="o"?undefined:v);
+  try{
+    // text/plain agar tidak kena preflight CORS di Apps Script
+    const r=await(await fetch(EXEC_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({sandi,versi,data:JSON.parse(kirim)})})).json();
+    if(!r.ok)throw new Error(r.pesan);
+    versi=r.versi;
+    kotor=kirim!==JSON.stringify(data,(k,v)=>k==="o"?undefined:v);
+    pesan("Tersimpan di Spreadsheet.");
+  }catch(e){pesan("Gagal menyimpan: "+e.message)}
+  $("simpan").disabled=false;
+};
+onbeforeunload=e=>{if(kotor)e.preventDefault()};
+function semua(buka){(function j(x,t){x.o=buka||!t;x.a.forEach(a=>j(a,t+1))})(data,0)}
+$("buka").onclick=()=>{semua(true);gambar()};
+$("tutup").onclick=()=>{semua(false);gambar()};
+$("cari").oninput=()=>{
+  const q=bersih($("cari").value);let n=0;
+  semua(false);
+  (function j(x){let ada=false;x.a.forEach(a=>{if(j(a))ada=true});
+    const cocok=q&&bersih(x.n+x.p).includes(q);if(cocok)n++;if(ada)x.o=true;return cocok||ada})(data);
+  gambar();
+  $("hasil").textContent=q?(n?n+" nama ditemukan":"Nama tidak ditemukan. Coba ejaan lain."):"";
+  const k=document.querySelector(".ketemu");if(k)k.scrollIntoView({block:"nearest"});
+};
+for(let i=0;i<70;i++){
+  const b=document.createElement("i"),u=5+Math.random()*9;
+  b.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${u}px;height:${u}px;--d:${2+Math.random()*3}s;--t:-${Math.random()*5}s`;
+  $("langit").append(b);
+}
+setTimeout(()=>document.body.classList.remove("awal"),1500);
+gambar();
+muat();
+</script>
+
+</body>
+</html>
